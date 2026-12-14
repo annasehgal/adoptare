@@ -1,0 +1,514 @@
+{% comment %}
+  Section contract.
+  Adoptare's press kit for press, partners and creators: a cover with the main
+  download, headline numbers (including the live David Scholarship Fund total),
+  approved descriptions, founder, brand basics, downloads and press contact.
+  The fund total is shared with the homepage tracker through `adoptare-fund-progress`.
+  @example
+  <!-- Open the Media Kit page (template page.adoptare-media-kit) in the storefront. -->
+{% endcomment %}
+
+{%- liquid
+  assign title_id = 'press-title-' | append: section.id
+  assign has_downloads = false
+  assign has_colors = false
+  assign has_stats = false
+  for block in section.blocks
+    case block.type
+      when 'download'
+        if block.settings.url != blank
+          assign has_downloads = true
+        endif
+      when 'color'
+        assign has_colors = true
+      when 'fact'
+        if block.settings.value != blank
+          assign has_stats = true
+        endif
+    endcase
+  endfor
+  assign show_glance = false
+  if section.settings.show_fund or has_stats
+    assign show_glance = true
+  endif
+-%}
+
+<section class="press" aria-labelledby="{{ title_id }}">
+  <div class="press__inner">
+    {%- comment -%} Cover {%- endcomment -%}
+    <header class="press__cover{% if section.settings.cover_image != blank %} press__cover--media{% endif %}">
+      <div class="press__cover-text">
+        {%- if section.settings.label != blank -%}
+          <p class="press__eyebrow">{{ section.settings.label | escape }}</p>
+        {%- endif -%}
+        <h1 class="press__title" id="{{ title_id }}">{{ section.settings.heading | escape }}</h1>
+        {%- if section.settings.intro != blank -%}
+          <div class="press__statement">{{ section.settings.intro }}</div>
+        {%- endif -%}
+        <div class="press__actions">
+          {%- if section.settings.kit_url != blank -%}
+            <a class="btn-primary press__button" href="{{ section.settings.kit_url }}" download>{{ section.settings.kit_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.press_email != blank -%}
+            <a class="btn-outline press__button" href="mailto:{{ section.settings.press_email | escape }}">{{ 'adoptare.media_kit.email_press' | t }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if section.settings.cover_image != blank -%}
+        <div class="press__cover-media">
+          {{
+            section.settings.cover_image
+            | image_url: width: 1600
+            | image_tag:
+              widths: '480, 720, 960, 1200, 1600',
+              sizes: '(min-width: 990px) 45vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              class: 'press__image'
+          }}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- comment -%} At a glance {%- endcomment -%}
+    {%- if show_glance -%}
+      <div class="press__glance" role="group" aria-label="{{ 'adoptare.media_kit.glance_heading' | t | escape }}">
+        {%- if section.settings.show_fund -%}
+          <div class="press__glance-fund">
+            {% render 'adoptare-fund-progress', id_prefix: section.id, variant: 'headline', title: section.settings.fund_title %}
+          </div>
+        {%- endif -%}
+        {%- if has_stats -%}
+          <dl class="press__stats">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'fact' and block.settings.value != blank -%}
+                <div class="press__stat" {{ block.shopify_attributes }}>
+                  <dt class="press__stat-label">{{ block.settings.label | escape }}</dt>
+                  <dd class="press__stat-value">{{ block.settings.value | escape }}</dd>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} About {%- endcomment -%}
+    {%- if section.settings.boilerplate_long != blank or section.settings.boilerplate_short != blank -%}
+      <div class="press__row">
+        <h2 class="press__row-label">{{ 'adoptare.media_kit.boilerplate_heading' | t }}</h2>
+        <div class="press__row-body">
+          {%- if section.settings.boilerplate_long != blank -%}
+            <p class="press__lead">{{ section.settings.boilerplate_long | escape | newline_to_br }}</p>
+          {%- endif -%}
+          {%- if section.settings.boilerplate_short != blank -%}
+            <div class="press__quote-block">
+              <p class="press__kicker">{{ 'adoptare.media_kit.short_version' | t }}</p>
+              <p class="press__copy">{{ section.settings.boilerplate_short | escape }}</p>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.status_note != blank -%}
+            <p class="press__fine">{{ section.settings.status_note | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Founder {%- endcomment -%}
+    {%- if section.settings.founder_name != blank -%}
+      <div class="press__row">
+        <h2 class="press__row-label">{{ 'adoptare.media_kit.founder_heading' | t }}</h2>
+        <div class="press__row-body press__founder{% if section.settings.founder_image != blank %} press__founder--media{% endif %}">
+          {%- if section.settings.founder_image != blank -%}
+            {{
+              section.settings.founder_image
+              | image_url: width: 800
+              | image_tag:
+                widths: '240, 400, 600, 800',
+                sizes: '(min-width: 990px) 14rem, 40vw',
+                loading: 'lazy',
+                class: 'press__founder-image'
+            }}
+          {%- endif -%}
+          <div>
+            <p class="press__name">{{ section.settings.founder_name | escape }}</p>
+            {%- if section.settings.founder_role != blank -%}
+              <p class="press__fine">{{ section.settings.founder_role | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.founder_quote != blank -%}
+              <blockquote class="press__pullquote">
+                <p>{{ section.settings.founder_quote | escape }}</p>
+                <footer>{{ section.settings.founder_name | escape }}</footer>
+              </blockquote>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Brand {%- endcomment -%}
+    <div class="press__row">
+      <h2 class="press__row-label">{{ 'adoptare.media_kit.brand_heading' | t }}</h2>
+      <div class="press__row-body">
+        <div class="press__wordmarks">
+          <div class="press__wordmark press__wordmark--dark"><span>{{ shop.name | escape }}</span></div>
+          <div class="press__wordmark press__wordmark--light"><span>{{ shop.name | escape }}</span></div>
+        </div>
+        {%- if has_colors -%}
+          <ul class="press__swatches" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'color' -%}
+                <li class="press__swatch" {{ block.shopify_attributes }}>
+                  <span class="press__chip" style="--swatch: {{ block.settings.color }};" aria-hidden="true"></span>
+                  <span class="press__swatch-name">{{ block.settings.name | escape }}</span>
+                  <code class="press__swatch-hex">{{ block.settings.color | upcase }}</code>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.brand_note != blank -%}
+          <p class="press__fine">{{ section.settings.brand_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Downloads. Rows without a file link show only in the theme editor. {%- endcomment -%}
+    {%- if has_downloads or request.design_mode -%}
+      <div class="press__row">
+        <h2 class="press__row-label">{{ 'adoptare.media_kit.downloads_heading' | t }}</h2>
+        <ul class="press__row-body press__downloads" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'download' -%}
+              {%- if block.settings.url != blank -%}
+                <li class="press__download" {{ block.shopify_attributes }}>
+                  <div class="press__download-text">
+                    <p class="press__download-title">{{ block.settings.title | escape }}</p>
+                    {%- if block.settings.description != blank -%}
+                      <p class="press__fine">{{ block.settings.description | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                  <a class="press__download-link" href="{{ block.settings.url }}" download>
+                    {{- 'adoptare.media_kit.download' | t -}}
+                    <span class="visually-hidden">: {{ block.settings.title | escape }}</span>
+                  </a>
+                </li>
+              {%- elsif request.design_mode -%}
+                <li class="press__download press__download--pending" {{ block.shopify_attributes }}>
+                  <div class="press__download-text">
+                    <p class="press__download-title">{{ block.settings.title | escape }}</p>
+                    <p class="press__fine">{{ 'adoptare.media_kit.download_missing' | t }}</p>
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Contact {%- endcomment -%}
+    {%- if section.settings.press_email != blank -%}
+      <div class="press__row press__row--contact">
+        <h2 class="press__row-label">{{ 'adoptare.media_kit.contact_heading' | t }}</h2>
+        <div class="press__row-body">
+          {%- if section.settings.contact_text != blank -%}
+            <p class="press__copy">{{ section.settings.contact_text | escape }}</p>
+          {%- endif -%}
+          <a class="press__email" href="mailto:{{ section.settings.press_email | escape }}">{{ section.settings.press_email | escape }}</a>
+          {%- if section.settings.instagram_handle != blank -%}
+            {%- assign instagram_user = section.settings.instagram_handle | remove: '@' | strip -%}
+            <p class="press__fine">
+              <a href="https://www.instagram.com/{{ instagram_user | url_encode }}" target="_blank" rel="noopener">Instagram @{{ instagram_user | escape }}</a>
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .press{--press-gutter:clamp(1.5rem,4vw,4rem);}
+  .press__inner{max-inline-size:76rem;margin-inline:auto;}
+
+  /* Cover */
+  .press__cover{display:grid;gap:var(--press-gutter);align-items:end;padding-block-end:clamp(3rem,7vw,5.5rem);border-block-end:1px solid var(--border);}
+  .press__cover--media{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);}
+  .press__cover-text{min-inline-size:0;}
+  .press__eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-block-end:1.25rem;}
+  .press__title{font-size:clamp(3.25rem,11vw,9rem);font-weight:800;line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase;overflow-wrap:anywhere;}
+  .press__statement{margin-block-start:clamp(1.5rem,3vw,2.25rem);max-inline-size:34ch;font-size:clamp(1.15rem,2.1vw,1.5rem);line-height:1.45;color:var(--white);text-wrap:pretty;}
+  .press__statement p + p{margin-block-start:0.75rem;}
+  .press__actions{display:flex;flex-wrap:wrap;gap:0.75rem;margin-block-start:2.25rem;}
+  .press__actions:empty{display:none;}
+  .press__button{display:inline-flex;align-items:center;justify-content:center;min-block-size:3rem;text-decoration:none;}
+  .press__cover-media{min-inline-size:0;}
+  .press__image{display:block;inline-size:100%;block-size:auto;aspect-ratio:4/5;object-fit:cover;}
+
+  /* At a glance */
+  .press__glance{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--press-gutter);padding-block:clamp(3rem,6vw,5rem);border-block-end:1px solid var(--border);}
+  .press__glance > :only-child{grid-column:1 / -1;}
+  .press__stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;margin:0;}
+  .press__stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:0.5rem;padding-block:1.25rem;padding-inline-end:1rem;border-block-start:1px solid var(--border);min-inline-size:0;}
+  .press__stat-value{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:var(--white);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+  .press__stat-label{font-size:0.8rem;line-height:1.45;color:var(--muted);max-inline-size:24ch;}
+  .press__stat:nth-child(-n+2){border-block-start:0;padding-block-start:0;}
+
+  /* Rows */
+  .press__row{display:grid;grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:var(--press-gutter);padding-block:clamp(2.5rem,5vw,4rem);border-block-end:1px solid var(--border);}
+  .press__row:last-child{border-block-end:0;padding-block-end:0;}
+  .press__row-label{font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);padding-block-start:0.35rem;}
+  .press__row-body{min-inline-size:0;max-inline-size:48rem;display:flex;flex-direction:column;gap:1.5rem;}
+  .press__lead{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.7;color:var(--white);}
+  .press__copy{font-size:1rem;line-height:1.7;color:var(--white);}
+  .press__fine{font-size:0.85rem;line-height:1.6;color:var(--muted);}
+  .press__fine a{color:inherit;text-underline-offset:0.2em;}
+  .press__fine a:hover{color:var(--white);}
+  .press__kicker{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-block-end:0.5rem;}
+  .press__quote-block{padding-inline-start:1.25rem;border-inline-start:2px solid var(--accent);}
+
+  /* Founder */
+  .press__founder--media{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:2rem;align-items:start;}
+  .press__founder-image{display:block;inline-size:100%;block-size:auto;aspect-ratio:4/5;object-fit:cover;}
+  .press__name{font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:800;letter-spacing:-0.01em;color:var(--white);margin-block-end:0.35rem;}
+  .press__pullquote{margin:1.75rem 0 0;}
+  .press__pullquote p{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.5;font-weight:500;color:var(--white);text-wrap:pretty;}
+  .press__pullquote p::before{content:'\201C';}
+  .press__pullquote p::after{content:'\201D';}
+  .press__pullquote footer{margin-block-start:0.75rem;font-size:0.85rem;color:var(--muted);}
+  .press__pullquote footer::before{content:'\2014\00a0';}
+
+  /* Brand */
+  .press__wordmarks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+  .press__wordmark{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px solid var(--border);padding:1rem;min-inline-size:0;}
+  .press__wordmark span{font-size:clamp(1rem,2.4vw,1.6rem);font-weight:700;letter-spacing:0.2em;text-transform:uppercase;overflow-wrap:anywhere;text-align:center;}
+  .press__wordmark--dark{background:var(--black);color:var(--white);}
+  .press__wordmark--light{background:var(--white);color:var(--black);}
+  .press__swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem;list-style:none;margin:0;padding:0;}
+  .press__swatch{display:flex;flex-direction:column;gap:0.2rem;min-inline-size:0;}
+  .press__chip{display:block;block-size:4.5rem;background:var(--swatch);border:1px solid var(--border);margin-block-end:0.6rem;}
+  .press__swatch-name{font-size:0.9rem;font-weight:700;color:var(--white);}
+  .press__swatch-hex{font-family:inherit;font-size:0.8rem;color:var(--muted);letter-spacing:0.06em;user-select:all;}
+
+  /* Downloads */
+  .press__downloads{list-style:none;margin:0;padding:0;gap:0;}
+  .press__download{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 2rem;padding-block:1.25rem;border-block-start:1px solid var(--border);}
+  .press__download:first-child{border-block-start:0;padding-block-start:0;}
+  .press__download-text{flex:1 1 18rem;min-inline-size:0;}
+  .press__download-title{font-size:1rem;font-weight:700;color:var(--white);margin-block-end:0.2rem;}
+  .press__download-link{display:inline-flex;align-items:center;min-block-size:2.75rem;font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:0.4em;text-decoration-thickness:1px;}
+  .press__download-link:hover{color:var(--accent);}
+  .press__download--pending{opacity:0.55;}
+
+  /* Contact */
+  .press__email{font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-0.01em;color:var(--white);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:0.2em;overflow-wrap:anywhere;}
+  .press__email:hover{color:var(--accent);}
+
+  .press :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  @media (max-width: 989px) {
+    .press__cover--media,.press__glance{grid-template-columns:minmax(0,1fr);}
+    .press__cover-media{order:-1;}
+    .press__image{aspect-ratio:16/10;}
+  }
+  @media (max-width: 749px) {
+    .press__row{grid-template-columns:minmax(0,1fr);gap:1.25rem;}
+    .press__founder--media{grid-template-columns:minmax(0,1fr);}
+    .press__founder-image{max-inline-size:12rem;}
+    .press__button{flex:1 1 100%;}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.adoptare_media_kit",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.cover_header"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:adoptare_media_kit.label",
+      "default": "Media Kit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:adoptare_media_kit.heading",
+      "default": "Adoptare"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:adoptare_media_kit.intro"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:adoptare_media_kit.cover_image"
+    },
+    {
+      "type": "url",
+      "id": "kit_url",
+      "label": "t:adoptare_media_kit.kit_url",
+      "info": "t:adoptare_media_kit.kit_url_info"
+    },
+    {
+      "type": "text",
+      "id": "kit_label",
+      "label": "t:adoptare_media_kit.kit_label",
+      "default": "Download press kit",
+      "visible_if": "{{ section.settings.kit_url != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.fund_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fund",
+      "label": "t:adoptare_media_kit.show_fund",
+      "info": "t:adoptare_media_kit.show_fund_info",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "fund_title",
+      "label": "t:adoptare_media_kit.fund_title",
+      "visible_if": "{{ section.settings.show_fund }}"
+    },
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.copy_header"
+    },
+    {
+      "type": "textarea",
+      "id": "boilerplate_long",
+      "label": "t:adoptare_media_kit.boilerplate_long"
+    },
+    {
+      "type": "textarea",
+      "id": "boilerplate_short",
+      "label": "t:adoptare_media_kit.boilerplate_short"
+    },
+    {
+      "type": "text",
+      "id": "status_note",
+      "label": "t:adoptare_media_kit.status_note"
+    },
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.founder_header"
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "t:adoptare_media_kit.founder_name"
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "t:adoptare_media_kit.founder_role"
+    },
+    {
+      "type": "textarea",
+      "id": "founder_quote",
+      "label": "t:adoptare_media_kit.founder_quote"
+    },
+    {
+      "type": "image_picker",
+      "id": "founder_image",
+      "label": "t:adoptare_media_kit.founder_image"
+    },
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.brand_header"
+    },
+    {
+      "type": "text",
+      "id": "brand_note",
+      "label": "t:adoptare_media_kit.brand_note"
+    },
+    {
+      "type": "header",
+      "content": "t:adoptare_media_kit.contact_header"
+    },
+    {
+      "type": "text",
+      "id": "press_email",
+      "label": "t:adoptare_media_kit.press_email",
+      "default": "adoptareinfo@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_text",
+      "label": "t:adoptare_media_kit.contact_text"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "t:adoptare_media_kit.instagram_handle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "t:adoptare_media_kit.fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:adoptare_media_kit.fact_value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:adoptare_media_kit.fact_label"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "name": "t:adoptare_media_kit.color",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:adoptare_media_kit.color_name"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:adoptare_media_kit.color_value",
+          "default": "#0a0a0a"
+        }
+      ]
+    },
+    {
+      "type": "download",
+      "name": "t:adoptare_media_kit.download",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:adoptare_media_kit.download_title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "t:adoptare_media_kit.download_description"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:adoptare_media_kit.download_url",
+          "info": "t:adoptare_media_kit.kit_url_info"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

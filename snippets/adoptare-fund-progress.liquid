@@ -1,0 +1,132 @@
+{%- doc -%}
+  Renders the David Scholarship Fund progress bar, with a celebration state once the goal is reached.
+
+  The amount raised comes from the shop metafield `adoptare.amount_raised` (number, in dollars),
+  which Shopify Flow keeps up to date from paid orders. When that metafield is empty, the
+  "Scholarship amount raised" theme setting is used instead.
+
+  @param {string} id_prefix - Unique prefix for generated IDs, so the tracker can appear more than once.
+  @param {string} [title] - Line shown with the figures while the goal is still open.
+  @param {string} [variant] - 'bar' (default) for the shop tracker card, or 'headline' for a large figure with a thin meter.
+
+  @example
+  {% render 'adoptare-fund-progress', id_prefix: 'home', title: 'Every purchase brings us closer to awarding our first scholarship.' %}
+  {% render 'adoptare-fund-progress', id_prefix: section.id, variant: 'headline' %}
+{%- enddoc -%}
+{%- liquid
+  assign raised = settings.scholarship_items_sold | default: 0
+  assign live_raised = shop.metafields.adoptare.amount_raised.value
+  if live_raised != blank
+    assign raised = live_raised
+  endif
+  assign goal = settings.scholarship_sales_goal | default: 0
+
+  assign percent = 0
+  if goal > 0
+    assign percent = raised | times: 100 | divided_by: goal | floor
+  endif
+  assign width = percent | at_most: 100
+
+  assign goal_reached = false
+  if goal > 0 and raised >= goal
+    assign goal_reached = true
+  endif
+
+  assign raised_money = raised | times: 100 | round | money_without_trailing_zeros
+  assign goal_money = goal | times: 100 | round | money_without_trailing_zeros
+  assign title_id = id_prefix | append: '-fund-title'
+
+  if goal_reached
+    assign heading = settings.scholarship_goal_reached_message | default: title
+  else
+    assign heading = title
+  endif
+-%}
+{%- if variant == 'headline' -%}
+  <div class="fund-stat{% if goal_reached %} fund-stat--complete{% endif %}">
+    <p class="fund-stat__label">{{ 'adoptare.fund.label' | t }}</p>
+    <p class="fund-stat__figure">{{ raised_money }}<span class="fund-stat__unit">{{ 'adoptare.fund.raised' | t }}</span></p>
+    <div
+      class="fund-stat__meter"
+      role="progressbar"
+      aria-label="{{ 'adoptare.fund.label' | t | escape }}"
+      aria-valuemin="0"
+      aria-valuemax="{{ goal }}"
+      aria-valuenow="{{ raised | at_most: goal }}"
+      aria-valuetext="{{ 'adoptare.fund.progress_text' | t: raised: raised_money, goal: goal_money | escape }}"
+    >
+      <span class="fund-stat__fill" style="--tracker-width: {{ width }}%;"></span>
+    </div>
+    <p class="fund-stat__meta">
+      {%- if goal_reached -%}
+        {{ 'adoptare.fund.goal_reached' | t: goal: goal_money }}
+      {%- else -%}
+        {{ 'adoptare.fund.percent_of_goal' | t: percent: percent, goal: goal_money }}
+      {%- endif -%}
+    </p>
+    {%- if heading != blank -%}
+      <p class="fund-stat__caption">{{ heading | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class="tracker{% if goal_reached %} tracker--complete{% endif %}">
+    <div class="tracker-label">{{ 'adoptare.fund.label' | t }}</div>
+    {%- if heading != blank -%}
+      <p class="tracker-title" id="{{ title_id }}">{{ heading | escape }}</p>
+    {%- endif -%}
+    <div
+      class="tracker-bar-wrap"
+      role="progressbar"
+      {% if heading != blank %}aria-labelledby="{{ title_id }}"{% else %}aria-label="{{ 'adoptare.fund.label' | t | escape }}"{% endif %}
+      aria-valuemin="0"
+      aria-valuemax="{{ goal }}"
+      aria-valuenow="{{ raised | at_most: goal }}"
+      aria-valuetext="{{ 'adoptare.fund.progress_text' | t: raised: raised_money, goal: goal_money | escape }}"
+    >
+      <div class="tracker-bar" style="--tracker-width: {{ width }}%;"></div>
+    </div>
+    <div class="tracker-stats">
+      <span class="tracker-raised">{{ raised_money }} <span>{{ 'adoptare.fund.raised' | t }}</span></span>
+      <span class="tracker-goal">
+        {%- if goal_reached -%}
+          {{ 'adoptare.fund.goal_reached' | t: goal: goal_money }}
+        {%- else -%}
+          {{ 'adoptare.fund.percent_of_goal' | t: percent: percent, goal: goal_money }}
+        {%- endif -%}
+      </span>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .tracker{background:var(--card-bg);border:1px solid var(--border);padding:2rem;margin-bottom:3rem;}
+  .tracker-label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+  .tracker-title{font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--white);margin-bottom:1.25rem;max-inline-size:40ch;text-wrap:balance;overflow-wrap:anywhere;}
+  .tracker-bar-wrap{background:var(--black);height:8px;width:100%;margin-bottom:0.85rem;overflow:hidden;}
+  .tracker-bar{height:100%;width:var(--tracker-width);background:var(--accent);animation:tracker-fill 1.5s ease-out 0.3s both;}
+  @keyframes tracker-fill{from{width:0}}
+  @media(prefers-reduced-motion:reduce){.tracker-bar{animation:none;}}
+  .tracker-stats{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.35rem 1rem;}
+  .tracker-raised{color:var(--accent);font-size:1.35rem;font-weight:800;}
+  .tracker-raised span{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+  .tracker-goal{color:var(--muted);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;}
+  @media (max-width: 768px) {
+    .tracker{padding:1.25rem;margin-bottom:2rem;min-inline-size:0;}
+    .tracker-title{font-size:0.95rem;}
+  }
+  .tracker--complete{border-color:var(--accent);}
+  .tracker--complete .tracker-goal{color:var(--accent);}
+
+  .fund-stat{display:flex;flex-direction:column;gap:0.75rem;min-inline-size:0;}
+  .fund-stat__label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);}
+  .fund-stat__figure{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25rem 0.75rem;font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:var(--white);font-variant-numeric:tabular-nums;}
+  .fund-stat__unit{font-size:0.8rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);}
+  .fund-stat__meter{block-size:2px;inline-size:100%;background:var(--border);overflow:hidden;margin-block-start:0.5rem;}
+  .fund-stat__fill{display:block;block-size:100%;inline-size:var(--tracker-width);background:var(--accent);transform-origin:left;animation:fund-stat-grow 1.2s ease-out 0.2s both;}
+  [dir="rtl"] .fund-stat__fill{transform-origin:right;}
+  @keyframes fund-stat-grow{from{transform:scaleX(0)}}
+  @media(prefers-reduced-motion:reduce){.fund-stat__fill{animation:none;}}
+  .fund-stat__meta{font-size:0.85rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .fund-stat__caption{font-size:0.95rem;line-height:1.6;color:var(--white);max-inline-size:38ch;}
+  .fund-stat--complete .fund-stat__meta{color:var(--accent);font-weight:700;}
+{% endstylesheet %}

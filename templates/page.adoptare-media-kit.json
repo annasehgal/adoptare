@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "main": {
+      "type": "adoptare-media-kit",
+      "blocks": {
+        "fact_founded": {
+          "type": "fact",
+          "settings": {
+            "value": "2026",
+            "label": "Founded"
+          }
+        },
+        "fact_proceeds": {
+          "type": "fact",
+          "settings": {
+            "value": "100%",
+            "label": "Of clothing proceeds go to scholarships"
+          }
+        },
+        "fact_reach": {
+          "type": "fact",
+          "settings": {
+            "value": "Nationwide",
+            "label": "Supporting adoptees and foster youth across the U.S."
+          }
+        },
+        "fact_drop": {
+          "type": "fact",
+          "settings": {
+            "value": "Drop 001",
+            "label": "Our first collection"
+          }
+        },
+        "color_black": {
+          "type": "color",
+          "settings": {
+            "name": "Black",
+            "color": "#0a0a0a"
+          }
+        },
+        "color_off_white": {
+          "type": "color",
+          "settings": {
+            "name": "Off-white",
+            "color": "#f5f5f0"
+          }
+        },
+        "color_sand": {
+          "type": "color",
+          "settings": {
+            "name": "Sand",
+            "color": "#e8d5b0"
+          }
+        },
+        "color_charcoal": {
+          "type": "color",
+          "settings": {
+            "name": "Charcoal",
+            "color": "#141414"
+          }
+        },
+        "download_logos": {
+          "type": "download",
+          "settings": {
+            "title": "Logo files",
+            "description": "Wordmark in light and dark versions.",
+            "url": ""
+          }
+        },
+        "download_product": {
+          "type": "download",
+          "settings": {
+            "title": "Drop 001 product photography",
+            "description": "High-resolution images of the collection.",
+            "url": ""
+          }
+        },
+        "download_founder": {
+          "type": "download",
+          "settings": {
+            "title": "Founder portrait",
+            "description": "Tristan Stuetzel, Founder and Director.",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_founded",
+        "fact_proceeds",
+        "fact_reach",
+        "fact_drop",
+        "color_black",
+        "color_off_white",
+        "color_sand",
+        "color_charcoal",
+        "download_logos",
+        "download_product",
+        "download_founder"
+      ],
+      "settings": {
+        "label": "Media Kit",
+        "heading": "Adoptare",
+        "intro": "<p>Everything press, partners and creators need to tell the Adoptare story: approved copy, brand assets and the latest on the David Scholarship Fund.</p>",
+        "kit_label": "Download press kit",
+        "show_fund": true,
+        "fund_title": "",
+        "boilerplate_long": "Adoptare exists to empower adopted youth by providing scholarships funded through clothing initiatives. Founded in 2026 by Tristan Stuetzel, a former foster youth and adoptee, Adoptare treats adoption as a core part of identity, something to be worn with pride. 100% of clothing sale proceeds go directly toward scholarships for adoptees and foster youth nationwide, starting with the David Scholarship Fund.",
+        "boilerplate_short": "Adoptare is a streetwear brand that funds scholarships for adoptees and foster youth. Wear your story.",
+        "status_note": "Adoptare is in its founding stage and is pursuing 501(c)(3) nonprofit status.",
+        "founder_name": "Tristan Stuetzel",
+        "founder_role": "Founder and Director · First-generation college student, Chico State Class of '29",
+        "founder_quote": "We are not doomed by our story.",
+        "brand_note": "Typeface: Helvetica Neue. Headlines are set bold and uppercase.",
+        "press_email": "adoptareinfo@gmail.com",
+        "contact_text": "For interviews, features and partnership inquiries, email us.",
+        "instagram_handle": "adoptare_est2026"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

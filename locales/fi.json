@@ -9,6 +9,25 @@
  */
 {
   "adoptare": {
+    "fund": {
+      "label": "The David Scholarship Fund",
+      "raised": "raised",
+      "percent_of_goal": "{{ percent }}% of {{ goal }} goal",
+      "goal_reached": "{{ goal }} goal reached",
+      "progress_text": "{{ raised }} raised of {{ goal }}"
+    },
+    "media_kit": {
+      "email_press": "Press inquiries",
+      "glance_heading": "At a glance",
+      "boilerplate_heading": "About",
+      "short_version": "One-line description",
+      "founder_heading": "Founder",
+      "brand_heading": "Brand",
+      "downloads_heading": "Downloads",
+      "download": "Download",
+      "download_missing": "Add a file link to show this download on the storefront.",
+      "contact_heading": "Press contact"
+    },
     "product": {
       "buy_now": "Osta nyt"
     },
@@ -22,6 +41,7 @@
       "scholarship_success": "Your application was sent. Thank you for applying."
     },
     "navigation": {
+      "media-kit": "Media Kit",
       "shop": "Kauppa",
       "about": "Tietoa meistä",
       "scholarship": "Apuraha",

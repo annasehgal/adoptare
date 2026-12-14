@@ -161,19 +161,6 @@
   .shop-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-block-end:2rem;}
 
 
-  /* SCHOLARSHIP TRACKER */
-  .tracker{background:var(--card-bg);border:1px solid var(--border);padding:2rem;margin-bottom:3rem;}
-  .tracker-label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
-  .tracker-title{font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--white);margin-bottom:1.25rem;max-inline-size:40ch;text-wrap:balance;}
-  .tracker-bar-wrap{background:var(--black);height:8px;width:100%;margin-bottom:0.85rem;overflow:hidden;}
-  .tracker-bar{height:100%;width:var(--tracker-width);background:var(--accent);animation:tracker-fill 1.5s ease-out 0.3s both;}
-  @keyframes tracker-fill{from{width:0}}
-  @media(prefers-reduced-motion:reduce){.tracker-bar{animation:none;}}
-  .tracker-stats{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.35rem 1rem;}
-  .tracker-raised{color:var(--accent);font-size:1.35rem;font-weight:800;}
-  .tracker-raised span{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
-  .tracker-goal{color:var(--muted);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;}
-
   /* SHIPPING */
   .shipping{background:#0f0f0f;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
   .shipping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;}
@@ -315,8 +302,6 @@
     .adoptare-dialog :is(h2,.size-sub,.contact-email-label){overflow-wrap:anywhere;}
     .size-table th,.size-table td{padding-inline:0.55rem;}
     .size-tab{max-inline-size:100%;margin-inline-end:0.35rem;}
-    .tracker{padding:1.25rem;margin-bottom:2rem;}
-    .tracker-title{font-size:0.95rem;}
     .shipping-grid{margin-block-start:1.5rem;}
     .shipping-item{padding:1.25rem;}
     .email-signups-grid{grid-template-columns:minmax(0,1fr);}
@@ -516,26 +501,7 @@
   </div>
 
   <!-- SCHOLARSHIP TRACKER -->
-  {%- liquid
-    assign tracker_raised = settings.scholarship_items_sold | default: 585
-    assign tracker_goal = settings.scholarship_sales_goal | default: 1000
-    assign tracker_percent = 0
-    if tracker_goal > 0
-      assign tracker_percent = tracker_raised | times: 100 | divided_by: tracker_goal
-    endif
-    assign tracker_width = tracker_percent | at_most: 100
-  -%}
-  <div class="tracker">
-    <div class="tracker-label">The David Scholarship Fund</div>
-    <p class="tracker-title" id="tracker-title">Every purchase brings us closer to awarding our first scholarship.</p>
-    <div class="tracker-bar-wrap" role="progressbar" aria-labelledby="tracker-title" aria-valuemin="0" aria-valuemax="{{ tracker_goal }}" aria-valuenow="{{ tracker_raised | at_most: tracker_goal }}" aria-valuetext="{{ tracker_raised | times: 100 | money_without_trailing_zeros }} raised of {{ tracker_goal | times: 100 | money_without_trailing_zeros }}">
-      <div class="tracker-bar" style="--tracker-width: {{ tracker_width }}%;"></div>
-    </div>
-    <div class="tracker-stats">
-      <span class="tracker-raised">{{ tracker_raised | times: 100 | money_without_trailing_zeros }} <span>raised</span></span>
-      <span class="tracker-goal">{{ tracker_percent }}% of {{ tracker_goal | times: 100 | money_without_trailing_zeros }} goal</span>
-    </div>
-  </div>
+  {% render 'adoptare-fund-progress', id_prefix: 'home', title: 'Every purchase brings us closer to awarding our first scholarship.' %}
 
   {% section 'adoptare-shop-grid' %}
 </section>
@@ -628,6 +594,8 @@
   <div class="footer-links">
     {% render 'adoptare-page-links', current_page: template.suffix %}
     <a href="{{ routes.root_url }}#email-updates">{{ 'adoptare.navigation.email_updates' | t }}</a>
+    {%- capture media_kit_url -%}{% render 'adoptare-page-url', handle: 'media-kit' %}{%- endcapture -%}
+    <a href="{{ media_kit_url | strip }}"{% if template.suffix == 'adoptare-media-kit' %} aria-current="page"{% endif %}>{{ 'adoptare.navigation.media-kit' | t }}</a>
     <a href="https://www.instagram.com/adoptare_est2026" target="_blank" rel="noopener">Instagram</a>
     {%- if shop.privacy_policy -%}
       <a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a>

@@ -2292,7 +2292,7 @@
         "type": "number",
         "id": "scholarship_items_sold",
         "label": "Scholarship amount raised",
-        "info": "Update this after completed product purchases. Venmo donations are not included.",
+        "info": "Backup amount, in dollars. When the shop metafield adoptare.amount_raised has a value (kept up to date by Shopify Flow from paid orders), that value is shown instead. Venmo donations are not included.",
         "default": 585
       },
       {
@@ -2300,6 +2300,13 @@
         "id": "scholarship_sales_goal",
         "label": "Scholarship goal",
         "default": 1000
+      },
+      {
+        "type": "text",
+        "id": "scholarship_goal_reached_message",
+        "label": "Goal reached message",
+        "info": "Replaces the tracker line once the amount raised meets the goal. Raise the goal to start the next round.",
+        "default": "Goal hit! Thank you for helping fund the first David Scholarship."
       }
     ]
   }
