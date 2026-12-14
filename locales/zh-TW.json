@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "立即購買"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "商店",
+      "about": "關於我們",
+      "scholarship": "獎學金",
+      "community": "社群",
+      "stories": "你的故事",
+      "faq": "常見問題",
+      "waitlist": "候補名單",
+      "email_updates": "電子郵件資訊",
+      "contact": "聯絡我們",
+      "donate": "捐款"
+    }
+  },
   "blocks": {
     "load_video": "載入影片：{{ description }}",
     "sold_out": "售罄",

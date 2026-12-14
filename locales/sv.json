@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Köp nu"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Butik",
+      "about": "Om oss",
+      "scholarship": "Stipendium",
+      "community": "Gemenskap",
+      "stories": "Era berättelser",
+      "faq": "Vanliga frågor",
+      "waitlist": "Väntelista",
+      "email_updates": "Nyheter via e-post",
+      "contact": "Kontakt",
+      "donate": "Donera"
+    }
+  },
   "blocks": {
     "load_video": "Ladda video: {{ description }}",
     "sold_out": "Slutsåld",

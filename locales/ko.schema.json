@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · 소개",
+    "adoptare_community": "Adoptare · 커뮤니티",
+    "adoptare_stories": "Adoptare · 여러분의 이야기",
+    "adoptare_faq": "Adoptare · 자주 묻는 질문",
+    "adoptare_scholarship": "Adoptare · 장학금",
     "404": "404",
     "borders": "테두리",
     "collapsible_row": "축소 가능 행",

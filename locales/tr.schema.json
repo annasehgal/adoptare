@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · Hakkımızda",
+    "adoptare_community": "Adoptare · Topluluk",
+    "adoptare_stories": "Adoptare · Hikâyeleriniz",
+    "adoptare_faq": "Adoptare · Sık sorulan sorular",
+    "adoptare_scholarship": "Adoptare · Burs",
     "404": "404",
     "borders": "Kenarlıklar",
     "collapsible_row": "Daraltılabilir satır",

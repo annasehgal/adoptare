@@ -1,0 +1,15 @@
+{%- doc -%}
+  Resolves an Adoptare page, with an alternate template for stores awaiting page setup.
+  @param {string} handle - The page handle, which also identifies its template.
+  @example
+  {% render 'adoptare-page-url', handle: 'about' %}
+{%- enddoc -%}
+{%- assign linked_page = pages[handle] -%}
+{%- assign page_template = handle | prepend: 'adoptare-' -%}
+{%- if linked_page.url != blank and linked_page.template_suffix == page_template -%}
+  {{- linked_page.url -}}
+{%- elsif linked_page.url != blank -%}
+  {{- linked_page.url -}}?view={{ page_template }}
+{%- else -%}
+  {{- routes.root_url -}}?view={{ page_template }}
+{%- endif -%}

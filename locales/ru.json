@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Купить сейчас"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Магазин",
+      "about": "О нас",
+      "scholarship": "Стипендия",
+      "community": "Сообщество",
+      "stories": "Ваши истории",
+      "faq": "Частые вопросы",
+      "waitlist": "Лист ожидания",
+      "email_updates": "Новости по почте",
+      "contact": "Контакты",
+      "donate": "Пожертвовать"
+    }
+  },
   "blocks": {
     "load_video": "Загрузить видео: {{ description }}",
     "sold_out": "Продано",

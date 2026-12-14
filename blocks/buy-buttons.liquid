@@ -224,12 +224,25 @@
             add_to_cart_text: add_to_cart_text
           %}
 
-          {% content_for 'block',
-            type: 'accelerated-checkout',
-            id: 'accelerated-checkout',
-            can_add_to_cart: can_add_to_cart,
-            form_obj: form
-          %}
+          {%- comment -%} Adoptare doesn't use branded wallet buttons (Shop Pay). The block stays declared for the theme editor but is switched off; a plain Buy now adds the item and opens checkout. {%- endcomment -%}
+          {%- if adoptare_show_wallet_buttons -%}
+            {% content_for 'block',
+              type: 'accelerated-checkout',
+              id: 'accelerated-checkout',
+              can_add_to_cart: can_add_to_cart,
+              form_obj: form
+            %}
+          {%- endif -%}
+          <button
+            class="button button-secondary adoptare-buy-now"
+            type="submit"
+            name="return_to"
+            value="/checkout"
+            data-adoptare-buy-now
+            {% unless can_add_to_cart %}disabled{% endunless %}
+          >
+            {{ 'adoptare.product.buy_now' | t }}
+          </button>
         </div>
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           </span>

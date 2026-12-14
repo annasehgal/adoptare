@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · Tietoa meistä",
+    "adoptare_community": "Adoptare · Yhteisö",
+    "adoptare_stories": "Adoptare · Teidän tarinanne",
+    "adoptare_faq": "Adoptare · Usein kysytyt kysymykset",
+    "adoptare_scholarship": "Adoptare · Apuraha",
     "404": "404",
     "borders": "Reunukset",
     "collapsible_row": "Supistettava rivi",

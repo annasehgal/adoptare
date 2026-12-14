@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Nu kopen"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Winkel",
+      "about": "Over ons",
+      "scholarship": "Studiebeurs",
+      "community": "Community",
+      "stories": "Jullie verhalen",
+      "faq": "Veelgestelde vragen",
+      "waitlist": "Wachtlijst",
+      "email_updates": "Updates per e-mail",
+      "contact": "Contact",
+      "donate": "Doneren"
+    }
+  },
   "blocks": {
     "load_video": "Video laden: {{ description }}",
     "sold_out": "Uitverkocht",

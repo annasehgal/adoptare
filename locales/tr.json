@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Hemen al"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Mağaza",
+      "about": "Hakkımızda",
+      "scholarship": "Burs",
+      "community": "Topluluk",
+      "stories": "Hikâyeleriniz",
+      "faq": "Sık sorulan sorular",
+      "waitlist": "Bekleme listesi",
+      "email_updates": "E-posta duyuruları",
+      "contact": "İletişim",
+      "donate": "Bağış yap"
+    }
+  },
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
     "sold_out": "Tükendi",

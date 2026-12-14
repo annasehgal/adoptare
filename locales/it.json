@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Acquista ora"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Negozio",
+      "about": "Chi siamo",
+      "scholarship": "Borsa di studio",
+      "community": "Comunità",
+      "stories": "Le vostre storie",
+      "faq": "Domande frequenti",
+      "waitlist": "Lista d’attesa",
+      "email_updates": "Novità via email",
+      "contact": "Contatti",
+      "donate": "Dona"
+    }
+  },
   "blocks": {
     "load_video": "Carica il video: {{ description }}",
     "sold_out": "Esaurito",

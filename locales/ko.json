@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "지금 구매"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "쇼핑",
+      "about": "소개",
+      "scholarship": "장학금",
+      "community": "커뮤니티",
+      "stories": "여러분의 이야기",
+      "faq": "자주 묻는 질문",
+      "waitlist": "대기 명단",
+      "email_updates": "이메일 소식",
+      "contact": "문의",
+      "donate": "기부하기"
+    }
+  },
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
     "sold_out": "품절",

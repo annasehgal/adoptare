@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Pirkti dabar"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Parduotuvė",
+      "about": "Apie mus",
+      "scholarship": "Stipendija",
+      "community": "Bendruomenė",
+      "stories": "Jūsų istorijos",
+      "faq": "DUK",
+      "waitlist": "Laukiančiųjų sąrašas",
+      "email_updates": "Naujienos el. paštu",
+      "contact": "Kontaktai",
+      "donate": "Aukoti"
+    }
+  },
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",
     "sold_out": "Išparduota",

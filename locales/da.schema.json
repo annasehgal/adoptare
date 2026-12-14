@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · Om os",
+    "adoptare_community": "Adoptare · Fællesskab",
+    "adoptare_stories": "Adoptare · Jeres historier",
+    "adoptare_faq": "Adoptare · Ofte stillede spørgsmål",
+    "adoptare_scholarship": "Adoptare · Stipendium",
     "404": "404",
     "borders": "Kanter",
     "collapsible_row": "Række, der kan skjules",

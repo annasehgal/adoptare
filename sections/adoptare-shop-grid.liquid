@@ -1,0 +1,53 @@
+{% comment %}
+  Renders the homepage assortment as links to Shopify product pages.
+  @example
+  {% section 'adoptare-shop-grid' %}
+{% endcomment %}
+
+<ul class="adoptare-shop-grid" role="list">
+  {%- if section.settings.products != blank -%}
+    {%- for item in section.settings.products -%}
+      {% render 'adoptare-shop-tile', item: item %}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign handles = 'premium-pique-polo-shirt,eco-tote-bag,oversized-faded-t-shirt,cotton-heritage-mc1082-i-mens-premium-short-sleeve-tee,5-panel-cap,bubble-free-stickers,womens-relaxed-t-shirt,oversized-faded-t-shirt-1,classic-rope-cap,heavyweight-sweatpants,unisex-garment-dyed-vintage-hoodie' | split: ',' -%}
+    {%- for handle in handles -%}
+      {%- assign item = all_products[handle] -%}
+      {%- if item != blank -%}
+        {% render 'adoptare-shop-tile', item: item %}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</ul>
+
+{% stylesheet %}
+  .adoptare-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.65rem, 3vw, 3rem) clamp(0.75rem, 2vw, 1.75rem);
+    list-style: none;
+    max-inline-size: 90rem;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1099px) {
+    .adoptare-shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 699px) {
+    .adoptare-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_list",
+  "settings": [
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:settings.products"
+    }
+  ]
+}
+{% endschema %}

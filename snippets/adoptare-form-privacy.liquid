@@ -1,0 +1,31 @@
+{% doc %}
+  Describes the information sent through an Adoptare form or supplements the storefront privacy policy.
+  @param {string} context - The form identifier or 'policy' for the policy supplement.
+  @example
+  {% render 'adoptare-form-privacy', context: 'scholarship' %}
+{% enddoc %}
+
+{% case context %}
+  {% when 'scholarship' %}
+    <div class="adoptare-form-note" id="adoptare-scholarship-privacy">
+      <p>Adoptare receives your contact details, any school or foster care or adoption information you choose to provide, and your written response through Formspree. Adoptare uses this information to review your application and contact you about it.</p>
+      <p>If you’re under the age of majority where you live, please <a href="mailto:adoptareinfo@gmail.com">contact Adoptare for guidance</a> before submitting personal information. Leave out identification numbers, legal or medical records, and details that identify other people.</p>
+      {% if shop.privacy_policy %}<p><a href="{{ shop.privacy_policy.url }}#adoptare-form-data">How Adoptare handles form submissions</a></p>{% endif %}
+    </div>
+  {% when 'story' %}
+    <div class="adoptare-form-note" id="adoptare-story-privacy">
+      <p>Formspree sends your story and any name, alias, or location you provide to Adoptare for review. Publishing your story requires separate permission. You can use an alias, omit your location, and leave out details that identify other people.</p>
+      <p>If you’re under the age of majority where you live, please <a href="mailto:adoptareinfo@gmail.com">contact Adoptare for guidance</a> before submitting personal information.</p>
+      {% if shop.privacy_policy %}<p><a href="{{ shop.privacy_policy.url }}#adoptare-form-data">How Adoptare handles form submissions</a></p>{% endif %}
+    </div>
+  {% when 'volunteer' %}
+    <p class="adoptare-form-note" id="adoptare-volunteer-privacy">Formspree sends your contact details, interests, and any message you provide to Adoptare so we can follow up about volunteering.</p>
+  {% when 'policy' %}
+    <section id="adoptare-form-data" class="adoptare-form-policy">
+      <h2>Using Adoptare’s forms</h2>
+      <p>Adoptare uses Formspree to receive these forms. Scholarship submissions can include your name, email address, school or program, foster care or adoption information, and a written response. Adoptare uses that information to review applications and communicate with applicants.</p>
+      <p>Story submissions may include a name or alias, an optional location, and a written story. Adoptare receives the submission for review. Publishing a submitted story requires separate permission. Volunteer and contact submissions are used to respond to the request or follow up about volunteering.</p>
+      <p>The drop waitlist sends your email address to Adoptare through Formspree for availability notices. The separate marketing form sends your email to Shopify to subscribe you to Adoptare’s marketing emails.</p>
+      <p>If you’re under the age of majority where you live, contact Adoptare for guidance before submitting personal information. For questions about who can access your submission, how long it’s kept, or how to request access, correction, or deletion, email <a href="mailto:adoptareinfo@gmail.com">adoptareinfo@gmail.com</a>.</p>
+    </section>
+{% endcase %}

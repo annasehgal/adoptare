@@ -1,0 +1,15 @@
+{% doc %}
+  Loads the shared quote card styles for Community and Your Stories.
+  @example
+  {% render 'adoptare-testimonial-styles' %}
+{% enddoc %}
+
+{% stylesheet %}
+  .stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+  .story-card{background:var(--card-bg);border:1px solid var(--border);padding:1.75rem;}
+  .story-quote{font-size:0.85rem;color:var(--muted);line-height:1.8;margin-bottom:1.25rem;font-style:italic;}
+  .story-author{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);}
+  @media (max-width: 768px) {
+    .stories-grid{grid-template-columns:minmax(0,1fr);gap:1rem;margin-block-start:1.5rem;}
+  }
+{% endstylesheet %}

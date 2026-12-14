@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Beli sekarang"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Toko",
+      "about": "Tentang Kami",
+      "scholarship": "Beasiswa",
+      "community": "Komunitas",
+      "stories": "Kisah Anda",
+      "faq": "FAQ",
+      "waitlist": "Daftar Tunggu",
+      "email_updates": "Kabar lewat email",
+      "contact": "Kontak",
+      "donate": "Donasi"
+    }
+  },
   "blocks": {
     "load_video": "Muat video: {{ description }}",
     "sold_out": "Habis",

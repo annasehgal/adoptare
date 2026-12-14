@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · 關於我們",
+    "adoptare_community": "Adoptare · 社群",
+    "adoptare_stories": "Adoptare · 你的故事",
+    "adoptare_faq": "Adoptare · 常見問題",
+    "adoptare_scholarship": "Adoptare · 獎學金",
     "404": "404",
     "borders": "邊框",
     "collapsible_row": "可摺疊列",

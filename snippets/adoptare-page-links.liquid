@@ -1,0 +1,16 @@
+{% doc %}
+  Renders the shared navigation links and the contact form trigger.
+  @param {string} [current_page] - The current template suffix, for the active page link.
+  @example
+  {% render 'adoptare-page-links', current_page: template.suffix %}
+{% enddoc %}
+<a href="{{ routes.root_url }}#shop">{{ 'adoptare.navigation.shop' | t }}</a>
+{%- assign page_handles = 'about,scholarship,community,stories,faq' | split: ',' -%}
+{% for handle in page_handles %}
+  {%- assign title_key = handle | prepend: 'adoptare.navigation.' -%}
+  {%- assign page_template = handle | prepend: 'adoptare-' -%}
+  {%- capture page_url -%}{% render 'adoptare-page-url', handle: handle %}{%- endcapture -%}
+  <a href="{{ page_url | strip }}"{% if current_page == page_template %} aria-current="page"{% endif %}>{{ title_key | t }}</a>
+{% endfor %}
+<a href="{{ routes.root_url }}#waitlist">{{ 'adoptare.navigation.waitlist' | t }}</a>
+<button class="adoptare-contact-link" type="button" aria-haspopup="dialog" aria-controls="contact-popup" onclick="document.getElementById('contact-popup').showModal()">{{ 'adoptare.navigation.contact' | t }}</button>

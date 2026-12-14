@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Comprar ahora"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Tienda",
+      "about": "Quiénes somos",
+      "scholarship": "Beca",
+      "community": "Comunidad",
+      "stories": "Sus historias",
+      "faq": "Preguntas frecuentes",
+      "waitlist": "Lista de espera",
+      "email_updates": "Novedades por correo",
+      "contact": "Contacto",
+      "donate": "Donar"
+    }
+  },
   "blocks": {
     "load_video": "Cargar video: {{ description }}",
     "sold_out": "Agotado",

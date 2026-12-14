@@ -1,0 +1,234 @@
+{% comment %}
+  Adoptare testimonials, Instagram posts, and volunteer signup.
+  @example
+  <!-- Open the Community page in the storefront. -->
+{% endcomment %}
+
+{% render 'adoptare-testimonial-styles' %}
+
+<!-- TESTIMONIALS -->
+<section id="press" class="community-press" aria-labelledby="community-press-title">
+  <div class="section-label">In the Community</div>
+  <h1 class="section-title" id="community-press-title">Making Waves.</h1>
+  <div class="stories-grid">
+    <div class="story-card">
+      <div class="story-author">Georgia Kids Belong</div>
+      <blockquote class="story-quote">"Adoptare donated 30 tote bags to foster youth at the I Belong Project, a brand that truly walks the walk."</blockquote>
+    </div>
+    <div class="story-card">
+      <div class="story-author">Elevator Pitch Competition · 2026</div>
+      <blockquote class="story-quote">"A 19-year-old former foster youth building a nonprofit streetwear brand to fund scholarships, Adoptare is one to watch."</blockquote>
+    </div>
+    <div class="story-card">
+      <div class="story-author">America's Kids Belong</div>
+      <blockquote class="story-quote">"Proud to connect with Adoptare and support their mission of empowering adoptees and foster youth through clothing."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED -->
+{%- comment -%}
+  Posts and the follower count come from Adoptare's Behold feed, which syncs with Instagram on its own.
+  If the feed can't be reached, the section still shows the follow link.
+{%- endcomment -%}
+<section class="ig-section" aria-labelledby="ig-title" data-ig-feed="https://feeds.behold.so/H8QNsWZO23TwcJOjGCCH">
+  <div class="ig-header">
+    <div>
+      <div class="section-label">Instagram</div>
+      <h2 class="section-title" id="ig-title">Follow the Movement.</h2>
+      <p class="ig-meta">
+        <a href="https://www.instagram.com/adoptare_est2026" target="_blank" rel="noopener">@adoptare_est2026</a>
+        <span data-ig-followers hidden></span>
+      </p>
+    </div>
+    <a class="ig-follow" href="https://www.instagram.com/adoptare_est2026" target="_blank" rel="noopener">Follow on Instagram</a>
+  </div>
+  <div class="ig-carousel" role="region" aria-roledescription="carousel" aria-label="Instagram posts" data-ig-carousel hidden>
+    <ul class="ig-grid" role="list" data-ig-grid></ul>
+    <div class="ig-controls">
+      <button class="ig-arrow" type="button" aria-label="Previous posts" data-ig-prev>‹</button>
+      <button class="ig-arrow" type="button" aria-label="Next posts" data-ig-next>›</button>
+    </div>
+  </div>
+</section>
+<script>
+  (async () => {
+    const section = document.querySelector('[data-ig-feed]');
+    const grid = section?.querySelector('[data-ig-grid]');
+    const followers = section?.querySelector('[data-ig-followers]');
+    if (!section || !grid) return;
+    try {
+      // Behold's free plan counts each feed request against a monthly view limit and refreshes daily,
+      // so reuse a copy saved in this browser for 12 hours instead of requesting it on every visit.
+      const cacheKey = 'adoptare-ig-feed';
+      const maxAge = 12 * 60 * 60 * 1000;
+      let feed;
+      try {
+        const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (saved && Date.now() - saved.time < maxAge && saved.url === section.dataset.igFeed) feed = saved.feed;
+      } catch {}
+      if (!feed) {
+        const response = await fetch(section.dataset.igFeed);
+        if (!response.ok) return;
+        feed = await response.json();
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), url: section.dataset.igFeed, feed }));
+        } catch {}
+      }
+      if (Number.isFinite(feed.followersCount)) {
+        followers.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(feed.followersCount) + ' followers';
+        followers.hidden = false;
+      }
+      const posts = (feed.posts || []).filter((post) => post.permalink && post.sizes?.medium?.mediaUrl);
+      for (const post of posts) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'ig-tile';
+        link.href = post.permalink;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        const caption = (post.prunedCaption || '').trim();
+        link.setAttribute('aria-label', (post.mediaType === 'VIDEO' ? 'Instagram reel' : 'Instagram post') + (caption ? ': ' + caption : ''));
+        const image = document.createElement('img');
+        image.src = post.sizes.medium.mediaUrl;
+        image.srcset = post.sizes.small.mediaUrl + ' ' + post.sizes.small.width + 'w, ' + post.sizes.medium.mediaUrl + ' ' + post.sizes.medium.width + 'w';
+        image.sizes = '(min-width: 1100px) 16vw, (min-width: 700px) 30vw, 42vw';
+        image.width = post.sizes.medium.width;
+        image.height = post.sizes.medium.height;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        link.append(image);
+        if (post.mediaType === 'VIDEO') {
+          const play = document.createElement('span');
+          play.className = 'ig-play';
+          play.setAttribute('aria-hidden', 'true');
+          link.append(play);
+        }
+        if (Number.isFinite(post.likeCount)) {
+          const likes = document.createElement('span');
+          likes.className = 'ig-likes';
+          likes.setAttribute('aria-hidden', 'true');
+          likes.textContent = '♥ ' + post.likeCount;
+          link.append(likes);
+        }
+        item.append(link);
+        grid.append(item);
+      }
+      // Show every post the feed returns, as a scrollable carousel with arrows.
+      const carousel = section.querySelector('[data-ig-carousel]');
+      const prev = section.querySelector('[data-ig-prev]');
+      const next = section.querySelector('[data-ig-next]');
+      carousel.hidden = posts.length === 0;
+      const step = () => grid.clientWidth * 0.9;
+      const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+      const update = () => {
+        const max = grid.scrollWidth - grid.clientWidth - 2;
+        prev.disabled = grid.scrollLeft <= 2;
+        next.disabled = grid.scrollLeft >= max;
+        section.querySelector('.ig-controls').hidden = max <= 0;
+      };
+      prev.addEventListener('click', () => grid.scrollBy({ left: -step(), behavior: motion() }));
+      next.addEventListener('click', () => grid.scrollBy({ left: step(), behavior: motion() }));
+      grid.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(grid);
+      update();
+    } catch {}
+  })();
+</script>
+
+<!-- VOLUNTEER -->
+<section id="volunteer" class="volunteer">
+  <div class="volunteer-inner">
+    <div>
+      <div class="section-label">Get Involved</div>
+      <h2 class="section-title">Join the Movement.</h2>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-top:1.5rem;">There are many ways to support Adoptare's mission. Whether you volunteer your time, donate clothing, or spread the word, every action counts.</p>
+      <div class="volunteer-cards">
+        <div class="vol-card"><div class="vol-icon">{% render 'adoptare-icon', name: 'star' %}</div><div><div class="vol-title">Volunteer</div><div class="vol-desc">Help with events, outreach, and community programs supporting adoptees and foster youth.</div></div></div>
+
+        <div class="vol-card"><div class="vol-icon">{% render 'adoptare-icon', name: 'broadcast' %}</div><div><div class="vol-title">Spread the Word</div><div class="vol-desc">Follow us @adoptare_est2026 and share the mission with your community.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Sign Up</div>
+      <form class="form-wrap adoptare-form" method="post" action="https://formspree.io/f/meepbjwb"
+      data-adoptare-form data-success="{{ 'adoptare.forms.volunteer_success' | t | escape }}"
+      aria-describedby="adoptare-volunteer-privacy">
+      <input type="hidden" name="type" value="Volunteer Signup">
+        <div class="form-row">
+          <div class="field"><label for="fname">First name</label><input type="text" id="fname" name="fname" autocomplete="given-name" required></div>
+          <div class="field"><label for="lname">Last name (optional)</label><input type="text" id="lname" name="lname" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label for="email">{{ 'blocks.contact_form.email' | t }}</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        <div class="field">
+          <label for="help">How would you like to help? (optional)</label><select id="help" style="width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:inherit;appearance:none;" name="help">
+            <option value="" selected>Choose an option</option>
+            <option>Volunteer my time</option>
+            <option>Spread the word</option>
+            <option>All of the above</option>
+          </select>
+        </div>
+        <div class="field"><label for="message">Anything else you would like us to know? (optional)</label><textarea id="message" style="width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:inherit;resize:vertical;min-height:100px;" name="message"></textarea></div>
+        {% render 'adoptare-form-privacy', context: 'volunteer' %}
+        <button class="form-submit" type="submit">{{ 'actions.submit' | t }}</button>
+        <p class="adoptare-form-status" role="status" aria-atomic="true"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ig-section{border-top:1px solid var(--border);}
+  .ig-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem;}
+  .ig-meta{display:flex;flex-wrap:wrap;gap:0.35rem 0.75rem;margin-top:1rem;color:var(--muted);font-size:0.95rem;}
+  .ig-meta a{color:var(--white);}
+  .ig-meta a:hover{text-decoration:underline;text-underline-offset:0.2em;}
+  .ig-meta [data-ig-followers]::before{content:'·';margin-inline-end:0.75rem;color:var(--border);}
+  .ig-follow{display:inline-flex;align-items:center;min-height:2.75rem;padding:0.65rem 1.5rem;border:1px solid var(--accent);color:var(--accent);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;transition:background 0.2s,color 0.2s;}
+  .ig-follow:hover{background:var(--accent);color:var(--black);}
+  .ig-carousel{margin-top:2.25rem;}
+  .ig-carousel[hidden]{display:none;}
+  .ig-grid{--ig-visible:5;display:flex;gap:0.75rem;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .ig-grid::-webkit-scrollbar{display:none;}
+  .ig-grid > li{flex:0 0 calc((100% - (var(--ig-visible) - 1) * 0.75rem) / var(--ig-visible));min-width:0;scroll-snap-align:start;}
+  .ig-controls{display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;}
+  .ig-controls[hidden]{display:none;}
+  .ig-arrow{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--border);background:transparent;color:var(--white);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;transition:border-color 0.2s,color 0.2s;}
+  .ig-arrow:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
+  .ig-arrow:disabled{opacity:0.35;cursor:default;}
+  .ig-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .ig-tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--card-bg);}
+  .ig-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 0.4s,filter 0.4s;}
+  .ig-tile::after{content:'';position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgb(0 0 0 / 70%));pointer-events:none;}
+  .ig-tile:hover img{transform:scale(1.04);filter:brightness(0.85);}
+  .ig-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .ig-play{position:absolute;top:0.6rem;right:0.6rem;z-index:1;width:0;height:0;border-block:0.45rem solid transparent;border-inline-start:0.75rem solid var(--white);filter:drop-shadow(0 1px 2px rgb(0 0 0 / 60%));}
+  .ig-likes{position:absolute;left:0.65rem;bottom:0.55rem;z-index:1;color:var(--white);font-size:0.8rem;font-weight:700;}
+  @media (max-width:1099px){.ig-grid{--ig-visible:3.4;}}
+  @media (max-width:699px){
+    .ig-grid{--ig-visible:2.3;gap:0.6rem;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;}
+    .ig-grid > li{flex-basis:calc((100% - 1.2rem) / 2.3);}
+  }
+  @media (prefers-reduced-motion:reduce){.ig-tile img{transition:none;}}
+  .community-press .stories-grid{margin-block-start:1.5rem;}
+  .community-press .story-quote{margin-block:0.75rem 0;}
+  .volunteer{border-top:1px solid var(--border);}
+  .volunteer-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .volunteer-cards{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+  .vol-card{background:var(--card-bg);border:1px solid var(--border);padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;}
+  .vol-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;}
+  .vol-icon svg{width:1rem;height:1rem;}
+  .vol-title{font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;}
+  .vol-desc{font-size:0.75rem;color:var(--muted);line-height:1.5;}
+  @media (max-width: 768px) {
+    .volunteer-inner { grid-template-columns: 1fr; }
+    .volunteer-inner { gap: 2.5rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.adoptare_community"
+}
+{% endschema %}

@@ -236,6 +236,11 @@
     "media_type_info": "Features are populated from your menu links"
   },
   "names": {
+    "adoptare_about": "Adoptare About",
+    "adoptare_community": "Adoptare Community",
+    "adoptare_stories": "Adoptare · Your Stories",
+    "adoptare_faq": "Adoptare FAQ",
+    "adoptare_scholarship": "Adoptare Scholarship",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",

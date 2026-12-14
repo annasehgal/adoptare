@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Kupi zdaj"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Trgovina",
+      "about": "O nas",
+      "scholarship": "Štipendija",
+      "community": "Skupnost",
+      "stories": "Vaše zgodbe",
+      "faq": "Pogosta vprašanja",
+      "waitlist": "Čakalni seznam",
+      "email_updates": "Novice po e-pošti",
+      "contact": "Kontakt",
+      "donate": "Donirajte"
+    }
+  },
   "blocks": {
     "load_video": "Naloži videoposnetek: {{ description }}",
     "sold_out": "Razprodano",

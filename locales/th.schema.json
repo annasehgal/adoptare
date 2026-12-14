@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · เกี่ยวกับเรา",
+    "adoptare_community": "Adoptare · ชุมชน",
+    "adoptare_stories": "Adoptare · เรื่องราวของคุณ",
+    "adoptare_faq": "Adoptare · คำถามที่พบบ่อย",
+    "adoptare_scholarship": "Adoptare · ทุนการศึกษา",
     "404": "404",
     "borders": "เส้นขอบ",
     "collapsible_row": "แถวที่พับเก็บได้",

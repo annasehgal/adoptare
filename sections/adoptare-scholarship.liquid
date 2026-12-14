@@ -1,0 +1,72 @@
+{% comment %}
+  Eligibility and the David Scholarship application.
+  @example
+  <!-- Open the Scholarship page in the storefront. -->
+{% endcomment %}
+
+<!-- SCHOLARSHIP -->
+<section id="scholarship" class="scholarship">
+  <div class="scholarship-inner">
+    <div>
+      <div class="section-label">The David Scholarship</div>
+      <h1 class="section-title">Apply for the<br/>David Scholarship.</h1>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-top:1.5rem;">The David Scholarship is named after my little brother David. We grew up being told we'd never amount to anything. This scholarship exists to prove that wrong, for him, and for every adoptee and foster youth who was told the same thing. Where you come from does not determine where you're going.</p>
+      <br/>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;">Scholarships are need-based and awarded to individuals who demonstrate financial need and a commitment to their education.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;">
+          <div style="width:32px;height:32px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;">{% render 'adoptare-icon', name: 'check' %}</div>
+          <div><div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;">Who Qualifies</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.5;">Current or former foster youth and adoptees pursuing post-secondary education.</div></div>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;">
+          <div style="width:32px;height:32px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">$</div>
+          <div><div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;">Award Amount</div><div style="font-size:0.72rem;color:var(--muted);line-height:1.5;">Scholarship amounts grow with revenue. Every sale brings us closer to the next award.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scholarship-form">
+      <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">The David Scholarship Application</div>
+      <form class="schol-fields adoptare-form" method="post" action="https://formspree.io/f/meepbjwb"
+      data-adoptare-form data-success="{{ 'adoptare.forms.scholarship_success' | t | escape }}"
+      aria-describedby="adoptare-scholarship-privacy">
+      <input type="hidden" name="type" value="Scholarship Application">
+        <div class="form-row">
+          <div class="field"><label for="sc-fname">First name</label><input type="text" id="sc-fname" name="fname" autocomplete="given-name" required></div>
+          <div class="field"><label for="sc-lname">Last name (optional)</label><input type="text" id="sc-lname" name="lname" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label for="sc-email">{{ 'blocks.contact_form.email' | t }}</label><input type="email" id="sc-email" name="email" autocomplete="email" required></div>
+        <div class="field"><label for="sc-school">School or program (optional)</label><input type="text" id="sc-school" name="school"></div>
+        <div class="field">
+          <label for="sc-type">I identify as (optional)</label><select id="sc-type" style="width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:inherit;appearance:none;" name="identity">
+            <option value="" selected>Choose an option</option>
+            <option>Adoptee</option>
+            <option>Current foster youth</option>
+            <option>Former foster youth</option>
+            <option>Both adoptee and former foster youth</option>
+          </select>
+        </div>
+        <div class="field"><label for="sc-story">Why you are applying</label><textarea id="sc-story" style="width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:inherit;resize:vertical;min-height:120px;" name="story" required></textarea></div>
+        {% render 'adoptare-form-privacy', context: 'scholarship' %}
+        <button class="form-submit" type="submit">{{ 'actions.submit' | t }}</button>
+        <p class="adoptare-form-status" role="status" aria-atomic="true"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .scholarship{border-top:1px solid var(--border);}
+  .scholarship-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .scholarship-form{background:var(--card-bg);border:1px solid var(--border);padding:2rem;}
+  .schol-fields{display:flex;flex-direction:column;gap:1rem;}
+  @media (max-width: 768px) {
+    .scholarship-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .scholarship-form { padding: 1.25rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.adoptare_scholarship"
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{% comment %}
+  Community stories and the form for sharing a story with Adoptare.
+  @example
+  <!-- Open the Your Stories page in the storefront. -->
+{% endcomment %}
+
+{% render 'adoptare-testimonial-styles' %}
+
+<!-- STORIES -->
+<section id="stories" aria-labelledby="stories-title">
+  <h1 class="section-title" id="stories-title">Your Stories.</h1>
+  <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-top:1rem;max-width:560px;">Every origin matters. Share yours, adoptee, foster youth, advocate, or ally. This is your space.</p>
+  <div class="stories-grid">
+    <div class="story-card"><div class="story-quote">"I aged out at 18 with nothing. Finding a community that celebrates where I came from instead of hiding it changed everything for me."</div><div class="story-author">Former Foster Youth · California</div></div>
+    <div class="story-card"><div class="story-quote">"I was always told my adoption was something to be ashamed of. Adoptare made me realize my story is my strength."</div><div class="story-author">Adoptee · Texas</div></div>
+    <div class="story-card"><div class="story-quote">"As an adoptive parent I've watched my kids struggle with identity. A brand that tells them their origins matter means the world to our family."</div><div class="story-author">Adoptive Parent · Oregon</div></div>
+  </div>
+
+  <form class="story-form adoptare-form" method="post" action="https://formspree.io/f/meepbjwb"
+    data-adoptare-form data-success="{{ 'adoptare.forms.story_success' | t | escape }}"
+    aria-labelledby="share-story" aria-describedby="adoptare-story-privacy">
+    <input type="hidden" name="type" value="Story Submission">
+    <h2 class="story-form-title" id="share-story">Share Your Story</h2>
+    <div class="story-fields">
+      <div class="field"><label for="sname">Name or alias (optional)</label><input type="text" id="sname" name="name"></div>
+      <div class="field"><label for="slocation">City and state (optional)</label><input type="text" id="slocation" name="location"></div>
+    </div>
+    <div class="field" style="margin-bottom:1rem;"><label for="sstory">Your story</label><textarea id="sstory" style="min-height:120px;width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:inherit;resize:vertical;" name="story" required></textarea></div>
+    {% render 'adoptare-form-privacy', context: 'story' %}
+    <button class="form-submit" type="submit">{{ 'actions.submit' | t }}</button>
+    <p class="adoptare-form-status" role="status" aria-atomic="true"></p>
+  </form>
+</section>
+
+{% stylesheet %}
+  .story-form{margin-top:3rem;background:var(--card-bg);border:1px solid var(--border);padding:2rem;}
+  .story-form-title{font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+  .story-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+  @media (max-width: 768px) {
+    .story-fields{grid-template-columns:1fr;}
+    .story-form{padding:1.25rem;}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.adoptare_stories"
+}
+{% endschema %}

@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Αγορά τώρα"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Κατάστημα",
+      "about": "Σχετικά με εμάς",
+      "scholarship": "Υποτροφία",
+      "community": "Κοινότητα",
+      "stories": "Οι ιστορίες σας",
+      "faq": "Συχνές ερωτήσεις",
+      "waitlist": "Λίστα αναμονής",
+      "email_updates": "Ενημερώσεις μέσω email",
+      "contact": "Επικοινωνία",
+      "donate": "Δωρεά"
+    }
+  },
   "blocks": {
     "load_video": "Φόρτωση βίντεο: {{ description }}",
     "sold_out": "Εξαντλήθηκε",

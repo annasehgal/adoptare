@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "adoptare": {
+    "product": {
+      "buy_now": "Kup teraz"
+    },
+    "forms": {
+      "join_waitlist": "Join the waitlist",
+      "waitlist_success": "Your waitlist request was sent.",
+      "subscribe": "Subscribe to marketing emails",
+      "error": "We couldn’t send your submission. Please try again.",
+      "story_success": "Thank you for sharing your story.",
+      "volunteer_success": "Thank you for signing up to volunteer.",
+      "scholarship_success": "Your application was sent. Thank you for applying."
+    },
+    "navigation": {
+      "shop": "Sklep",
+      "about": "O nas",
+      "scholarship": "Stypendium",
+      "community": "Społeczność",
+      "stories": "Wasze historie",
+      "faq": "Częste pytania",
+      "waitlist": "Lista oczekujących",
+      "email_updates": "Aktualności e-mailem",
+      "contact": "Kontakt",
+      "donate": "Wesprzyj"
+    }
+  },
   "blocks": {
     "load_video": "Załaduj film: {{ description }}",
     "sold_out": "Wyprzedane",

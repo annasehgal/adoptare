@@ -9,6 +9,11 @@
  */
 {
   "names": {
+    "adoptare_about": "Adoptare · Quiénes somos",
+    "adoptare_community": "Adoptare · Comunidad",
+    "adoptare_stories": "Adoptare · Sus historias",
+    "adoptare_faq": "Adoptare · Preguntas frecuentes",
+    "adoptare_scholarship": "Adoptare · Beca",
     "404": "404",
     "borders": "Bordes",
     "collapsible_row": "Fila plegable",

@@ -1,0 +1,79 @@
+{% comment %}
+  Adoptare’s mission, founder, and impact.
+  @example
+  <!-- Open the About page in the storefront. -->
+{% endcomment %}
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission">
+    <div>
+      <div class="section-label">Our Mission</div>
+      <h1 class="section-title">More Than Clothing.</h1>
+      <div class="mission-pill">Adoptare: To Adopt</div>
+    </div>
+    <div class="mission-right">
+      <p>Adoptare exists to <strong>empower adopted youth</strong> by providing scholarships funded through clothing initiatives. We believe that every young person deserves to step into their future with confidence, resources, and a community behind them.</p><br/>
+      <p>We celebrate adoption as a core part of identity, not something to be hidden, but something to be <strong>worn with pride</strong>. Every piece you purchase directly funds educational opportunities for adoptees and foster kids nationwide.</p><br/>
+      <p><strong>Your origins matter. Your story is power.</strong></p>
+    </div>
+  </div>
+</section>
+
+<hr class="about-divider">
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div style="max-width:680px;">
+    <div class="section-label">The Founder</div>
+    <h2 class="section-title" style="margin-bottom:0.75rem;">Tristan Stuetzel.</h2>
+    <div style="font-size:0.72rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2.5rem;">Founder & Director · Chico State, Class of '29 · First-Generation College Student</div>
+    <div style="font-size:1rem;line-height:1.95;color:var(--muted);">
+      <p>At 5 years old, I was taken by social services. My little brother was 1. We bounced from placement to placement, two kids with no certainty of where we'd end up, growing up in motels, not knowing what came next.</p><br/>
+      <p>We got lucky. A family took us both in and gave us opportunities we couldn't have imagined. I can't give them enough credit. They changed our trajectory completely.</p><br/>
+      <p>But we have another little brother who didn't come with us. He's still out there, one of the kids the system leaves behind. <span style="color:var(--white);">He's the reason Adoptare exists.</span></p><br/>
+      <p>From a young age I was told I was different, that I wouldn't graduate high school, that I'd end up a statistic. I refused to believe it. I broke the cycle. I'm now a 19-year-old first-generation college student at Chico State, and everything I do is to prove to my brothers that we are not defined by what happened to us.</p><br/>
+      <p style="color:var(--white);font-size:1.05rem;font-weight:500;border-left:2px solid var(--accent);padding-left:1.25rem;line-height:1.7;">"We are not doomed by our story. It's our origin that defines us, and every foster kid and adoptee should be proud enough to wear it."</p>
+      <br/>
+      <p style="color:var(--muted);font-size:0.85rem;font-style:italic;border-top:1px solid var(--border);padding-top:1.5rem;">This is for my little brother David, we were told we'd never amount to anything. I need you to know that nothing we went through changes what we are capable of. Don't give up. This one's for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="impact">
+  <div class="section-label">Why It Matters</div>
+  <h2 class="section-title">The Numbers.</h2>
+  <div class="impact-grid">
+    <div class="impact-item"><div class="impact-num counter" data-target="400" data-suffix="K+">400K+</div><div class="impact-label">Children in US foster care right now</div></div>
+    <div class="impact-item"><div class="impact-num counter" data-target="15" data-suffix="K">15K</div><div class="impact-label">Youth age out each year with no permanent family</div></div>
+    <div class="impact-item"><div class="impact-num counter" data-target="100" data-suffix="%">100%</div><div class="impact-label">Of proceeds fund scholarships</div></div>
+    <div class="impact-item"><div class="impact-num counter" data-target="20" data-suffix="%">20%</div><div class="impact-label">Become homeless the night they turn 18</div></div>
+    <div class="impact-item"><div class="impact-num" style="font-size:2.5rem;">&lt;3%</div><div class="impact-label">Ever earn a college degree</div></div>
+    <div class="impact-item"><div class="impact-num counter" data-target="7" data-suffix="x">7x</div><div class="impact-label">Higher rates of depression & anxiety than peers</div></div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .mission{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;}
+  .about-divider{margin-inline:2.5rem;border:0;border-block-start:1px solid var(--border);}
+  .mission-right{color:var(--muted);font-size:1.05rem;line-height:1.85;}
+  .mission-right strong{color:var(--white);font-weight:500;}
+  .mission-pill{display:inline-block;margin-top:2rem;background:var(--card-bg);border:1px solid var(--border);padding:0.5rem 1.25rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);}
+  .impact{background:#0f0f0f;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+  .impact-item{background:var(--black);padding:2.5rem 2rem;}
+  .impact-num{font-size:3.5rem;font-weight:800;line-height:1;color:var(--accent);}
+  .impact-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.5rem;}
+  @media (max-width: 768px) {
+    .mission { grid-template-columns: 1fr; }
+    .about-divider { margin-inline: 1.25rem; }
+    .impact-grid { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.adoptare_about"
+}
+{% endschema %}

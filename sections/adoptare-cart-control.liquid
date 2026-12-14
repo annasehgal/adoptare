@@ -1,0 +1,13 @@
+{% comment %}
+  Gives the Adoptare navigation the standard Shopify cart control and a section ID for drawer updates.
+  @example
+  {% section 'adoptare-cart-control' %}
+{% endcomment %}
+
+{% render 'header-actions', section: section, display_style: 'icon' %}
+
+{% schema %}
+{
+  "name": "t:names.header"
+}
+{% endschema %}
